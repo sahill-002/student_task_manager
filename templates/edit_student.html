@@ -1,0 +1,108 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Edit Student</h2>
+
+    <form method="POST">
+
+        <div class="row">
+
+            <!-- First Name -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label">First Name</label>
+                <input type="text"
+                       name="first_name"
+                       class="form-control"
+                       value="{{ student.first_name }}"
+                       placeholder="Enter First Name"
+                       required>
+            </div>
+
+            <!-- Last Name -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Last Name</label>
+                <input type="text"
+                       name="last_name"
+                       class="form-control"
+                       value="{{ student.last_name }}"
+                       placeholder="Enter Last Name"
+                       required>
+            </div>
+
+            <!-- Gender -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Gender</label>
+
+                <select name="gender" class="form-control" required>
+
+                    <option value="">Select Gender</option>
+
+                    <option value="Male"
+                    {% if student.gender == 'Male' %}selected{% endif %}>
+                        Male
+                    </option>
+
+                    <option value="Female"
+                    {% if student.gender == 'Female' %}selected{% endif %}>
+                        Female
+                    </option>
+
+                    <option value="Other"
+                    {% if student.gender == 'Other' %}selected{% endif %}>
+                        Other
+                    </option>
+
+                </select>
+            </div>
+
+            <!-- Mobile Number -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Mobile Number</label>
+                <input type="tel"
+                       name="mobile_number"
+                       class="form-control"
+                       value="{{ student.mobile_number }}"
+                       placeholder="Enter Mobile Number"
+                       required>
+            </div>
+
+            <!-- Email -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Email</label>
+                <input type="email"
+                       name="email"
+                       class="form-control"
+                       value="{{ student.email }}"
+                       placeholder="Enter Email Address"
+                       required>
+            </div>
+
+            <!-- Course Name -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Course Name</label>
+                <input type="text"
+                       name="course_name"
+                       class="form-control"
+                       value="{{ student.course_name }}"
+                       placeholder="Enter Course Name"
+                       required>
+            </div>
+
+        </div>
+
+        <!-- Update Button -->
+        <button type="submit" class="btn btn-success mt-3">
+            Update Student
+        </button>
+
+        <a href="/students" class="btn btn-secondary mt-3">
+            Back
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

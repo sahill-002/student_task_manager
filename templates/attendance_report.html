@@ -1,0 +1,75 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Attendance Report</h2>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-striped">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>Attendance ID</th>
+                    <th>Student Name</th>
+                    <th>Course</th>
+                    <th>Attendance Date</th>
+                    <th>Status</th>
+                    <th>Remarks</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for record in attendance_records %}
+
+                <tr>
+
+                    <td>{{ record.attendance_id }}</td>
+
+                    <td>
+                        {{ record.first_name }}
+                        {{ record.last_name }}
+                    </td>
+
+                    <td>{{ record.course_name }}</td>
+
+                    <td>{{ record.attendance_date }}</td>
+
+                    <td>
+
+                        {% if record.status == 'Present' %}
+
+                        <span class="badge bg-success">
+                            Present
+                        </span>
+
+                        {% else %}
+
+                        <span class="badge bg-danger">
+                            Absent
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>{{ record.remarks }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
